@@ -133,7 +133,7 @@ export function App() {
           <div>
             <h1>Digital Twin Lini Press Solderless Terminal</h1>
             <p className="brand-sub">
-              Simulasi Transfer Multi-Mesin Press: UR3 vs Yaskawa CR10 vs Delta Robot &amp; Variasi EOAT
+              Simulasi Transfer Multi-Mesin Press: Cobot UR3 vs Cobot Yaskawa HC10 vs Delta Yaskawa MPP3S &amp; Variasi EOAT
             </p>
           </div>
         </div>

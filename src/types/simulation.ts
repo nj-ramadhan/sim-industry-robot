@@ -155,7 +155,7 @@ export interface LiveSimState {
   robotZ: number; // world mm (0 = floor, 82 = passline pick, 205 = safe travel)
   moveStartX: number;
   moveStartY: number;
-  railOffsetX: number; // mm (only non-zero when UR3 needs 7th-axis rail)
+  railOffsetX: number; // mm (only non-zero when Cobot UR3 needs 7th-axis rail)
   phase: RobotPhase;
   phaseProgress: number; // 0..1
   activeSourceStation: number; // 0, 1, 2

@@ -3,8 +3,8 @@
 Aplikasi Digital Twin interaktif untuk membandingkan metode transfer material **micro solderless terminal** (Ring M3, Spade/Fork, Pin/Ferrule) pada lini produksi 3 mesin stamping press (`Press 01 Blanking`, `Press 02 Forming`, `Press 03 Cutoff`) menggunakan:
 
 - **Universal Robots UR3e (Cobot 3 kg, Reach 500 mm)** — Kompak untuk die sempit, namun butuh *7th-axis linear rail* untuk menjangkau 3 mesin press dalam satu lini.
-- **Yaskawa CR10 / HC10 (Cobot 10 kg, Reach 1.200 mm)** — Mampu menjangkau 3 mesin press sekaligus tanpa linear rail dan kuat menopang Dual-Vacuum Manifold.
-- **Delta Robot (4-Axis Overhead Parallel, 9.5G)** — Kecepatan tertinggi untuk *parallel take-out* dari press ke conveyor, dengan syarat pagar pengaman penuh (*fenced high-speed*).
+- **Cobot Yaskawa HC10 / HC10 (Cobot 10 kg, Reach 1.200 mm)** — Mampu menjangkau 3 mesin press sekaligus tanpa linear rail dan kuat menopang Dual-Vacuum Manifold.
+- **Delta Yaskawa MPP3S (4-Axis Overhead Parallel, 9.5G)** — Kecepatan tertinggi untuk *parallel take-out* dari press ke conveyor, dengan syarat pagar pengaman penuh (*fenced high-speed*).
 
 ## Variasi Metode Gripper & Suction (EOAT) untuk Micro-Terminal
 1. **Micro Vacuum Suction (Venturi Ø2.5 mm + Blow-off)**

@@ -8,7 +8,7 @@ export interface ArmIKSolution {
 }
 
 /**
- * Solves 3D inverse kinematics for a 6-axis cobot (UR3 / Yaskawa CR10)
+ * Solves 3D inverse kinematics for a 6-axis cobot (Cobot UR3 / Cobot Yaskawa HC10)
  * in Three.js coordinates (X = right, Y = up, Z = forward),
  * keeping the wrist/EOAT vertical pointing straight down (-Y).
  */

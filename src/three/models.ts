@@ -495,7 +495,7 @@ export function createUR3RobotMesh(mats: PaletteMaterials): RobotRigHandle {
   railServo.position.set(-4.35, 0.2, railZ);
   group.add(railServo);
 
-  // Sliding Carriage + UR3 Base
+  // Sliding Carriage + Cobot UR3 Base
   const carriageGroup = new THREE.Group();
   carriageGroup.position.set(0, 0.28, railZ);
   group.add(carriageGroup);
@@ -508,7 +508,7 @@ export function createUR3RobotMesh(mats: PaletteMaterials): RobotRigHandle {
   carriagePlate.castShadow = true;
   carriageGroup.add(carriagePlate);
 
-  // Compact UR3 Base Pedestal (Ø128mm class)
+  // Compact Cobot UR3 Base Pedestal (Ø128mm class)
   const urBase = new THREE.Mesh(
     new THREE.CylinderGeometry(0.32, 0.36, 0.24, 24),
     mats.machinedAlum
@@ -560,7 +560,7 @@ export function createUR3RobotMesh(mats: PaletteMaterials): RobotRigHandle {
   j2.position.set(0, 0.38, 0);
   j1.add(j2);
 
-  // Signature UR3 Blue Shoulder Cap
+  // Signature Cobot UR3 Blue Shoulder Cap
   const sCap = new THREE.Mesh(
     new THREE.CylinderGeometry(0.22, 0.22, 0.38, 22),
     mats.urBlue
@@ -600,7 +600,7 @@ export function createUR3RobotMesh(mats: PaletteMaterials): RobotRigHandle {
   forearm.castShadow = true;
   j3.add(forearm);
 
-  // Joint 4/5/6: Compact UR3 Wrist Assembly
+  // Joint 4/5/6: Compact Cobot UR3 Wrist Assembly
   const j4 = new THREE.Group();
   j4.position.set(0, L2, 0);
   j3.add(j4);
@@ -813,7 +813,7 @@ export function createCR10RobotMesh(mats: PaletteMaterials): RobotRigHandle {
 }
 
 /**
- * Builds an authentic 4-Axis Overhead Delta Robot (gantry portal, 3 servo hubs,
+ * Builds an authentic 4-Axis Overhead Delta Yaskawa MPP3S (gantry portal, 3 servo hubs,
  * 3 rotating amber upper arms, 6 twin carbon-fiber parallel rods, traveling plate & Z spline).
  */
 export function createDeltaRobotMesh(mats: PaletteMaterials): RobotRigHandle {

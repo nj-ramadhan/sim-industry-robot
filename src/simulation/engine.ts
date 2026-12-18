@@ -244,7 +244,7 @@ export function stepSimulation(
     currentCycleElapsedMs += dtSec * 1000;
   }
 
-  // Desired rail X for UR3 when moving to a station
+  // Desired rail X for Cobot UR3 when moving to a station
   const computeDesiredRailX = (targetWorldX: number): number => {
     if (!robot.needsLinearRailFor3Presses) return 0;
     return clamp(targetWorldX * 0.88, -380, 380);

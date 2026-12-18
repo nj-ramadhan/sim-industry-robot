@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Simulasi Digital Twin lini produksi press manufaktur solderless terminal: perbandingan UR3, Yaskawa CR10, dan Delta Robot dengan berbagai metode gripper & suction.",
+  "description": "Simulasi Digital Twin lini produksi press manufaktur solderless terminal: perbandingan Cobot UR3, Cobot Yaskawa HC10, dan Delta Yaskawa MPP3S dengan berbagai metode gripper & suction.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

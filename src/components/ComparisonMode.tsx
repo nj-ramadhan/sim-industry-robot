@@ -35,7 +35,7 @@ export const ComparisonMode: React.FC<ComparisonModeProps> = ({
     <div className="compare-container">
       <div className="compare-banner">
         <div>
-          <h3>Simulasi Perbandingan Serentak: UR3 vs Yaskawa CR10 vs Delta Robot</h3>
+          <h3>Simulasi Perbandingan Serentak: Cobot UR3 vs Cobot Yaskawa HC10 vs Delta Yaskawa MPP3S</h3>
           <p>
             Ketiga lini berjalan paralel dengan parameter identik ({baseConfig.pressSpm} SPM,{' '}
             {baseConfig.lineMode === 'sequential' ? 'Transfer Sekuensial P1→P2→P3' : 'Parallel Take-Out'},{' '}

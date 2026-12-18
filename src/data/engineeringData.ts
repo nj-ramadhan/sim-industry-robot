@@ -17,7 +17,7 @@ export const ROBOTS: Record<RobotId, RobotSpec> = {
   ur3: {
     id: 'ur3',
     name: 'Universal Robots UR3e (Cobot 3 kg)',
-    shortName: 'UR3 Cobot',
+    shortName: 'Cobot UR3',
     manufacturer: 'Universal Robots',
     category: '6-Axis Collaborative',
     axes: 6,
@@ -51,8 +51,8 @@ export const ROBOTS: Record<RobotId, RobotSpec> = {
   },
   cr10: {
     id: 'cr10',
-    name: 'Yaskawa CR10 / HC10 (Cobot 10 kg)',
-    shortName: 'Yaskawa CR10',
+    name: 'Cobot Yaskawa HC10 / HC10 (Cobot 10 kg)',
+    shortName: 'Cobot Yaskawa HC10',
     manufacturer: 'Yaskawa Motoman',
     category: '6-Axis Long-Reach Cobot',
     axes: 6,
@@ -79,15 +79,15 @@ export const ROBOTS: Record<RobotId, RobotSpec> = {
       'Tidak memerlukan 7th-axis linear rail tambahan',
     ],
     cons: [
-      'Footprint base lebih besar (Ø240 mm) dibanding UR3',
-      'Investasi awal lebih tinggi (~$38.5k) dibanding UR3',
+      'Footprint base lebih besar (Ø240 mm) dibanding Cobot UR3',
+      'Investasi awal lebih tinggi (~$38.5k) dibanding Cobot UR3',
       'Kecepatan siklus masih di bawah robot paralel Delta untuk pick & place massal',
     ],
   },
   delta: {
     id: 'delta',
-    name: 'Delta Robot (4-Axis High-Speed Parallel)',
-    shortName: 'Delta Robot',
+    name: 'Delta Yaskawa MPP3S (4-Axis High-Speed Parallel)',
+    shortName: 'Delta Yaskawa MPP3S',
     manufacturer: 'Parallel Kinematic Class',
     category: '4-Axis High-Speed Overhead',
     axes: 4,
@@ -167,7 +167,7 @@ export const GRIPPERS: Record<GripperId, GripperSpec> = {
       'Penjepit mekanis 2 jari presisi tinggi yang mencengkeram barrel/leher terminal secara positif tanpa terpengaruh lubang atau oli.',
     pros: [
       'Cengkeraman mekanis paling stabil — kebal terhadap oli stamping & lubang ring terminal',
-      'Aman dipakai pada akselerasi tinggi Delta Robot tanpa terminal tergelincir',
+      'Aman dipakai pada akselerasi tinggi Delta Yaskawa MPP3S tanpa terminal tergelincir',
     ],
     cons: [
       'Aktuasi katup pneumatik lebih lambat (44 ms) dibanding micro-vacuum',
@@ -199,7 +199,7 @@ export const GRIPPERS: Record<GripperId, GripperSpec> = {
     ],
     cons: [
       'Biaya EOAT paling mahal (~$2,900)',
-      'Bobot 0.42 kg agak mengurangi margin dinamika pada UR3/Delta',
+      'Bobot 0.42 kg agak mengurangi margin dinamika pada Cobot UR3/Delta',
     ],
   },
   'dual-vacuum': {
@@ -218,13 +218,13 @@ export const GRIPPERS: Record<GripperId, GripperSpec> = {
     dieClearanceMm: 18,
     estimatedCostUsd: 1650,
     description:
-      'Kepala vakum ganda yang memindahkan 2 terminal sekaligus dalam satu siklus gerak (optimal untuk Yaskawa CR10 payload 10 kg).',
+      'Kepala vakum ganda yang memindahkan 2 terminal sekaligus dalam satu siklus gerak (optimal untuk Cobot Yaskawa HC10 payload 10 kg).',
     pros: [
       'Menggandakan kapasitas transfer (2 part/siklus) untuk meningkatkan PPM total',
-      'Sangat efektif dipasangkan dengan Yaskawa CR10 (10 kg payload)',
+      'Sangat efektif dipasangkan dengan Cobot Yaskawa HC10 (10 kg payload)',
     ],
     cons: [
-      'Bobot manifold 0.85 kg membebani Delta (2 kg) dan UR3 (3 kg) saat gerak cepat',
+      'Bobot manifold 0.85 kg membebani Delta (2 kg) dan Cobot UR3 (3 kg) saat gerak cepat',
       'Memerlukan jarak pitch terminal yang seragam pada nest pengambilan',
     ],
   },
@@ -334,7 +334,7 @@ export function computeCycleBreakdown(config: SimConfig): CycleBreakdown {
 
   const actuationMs = gripper.actuationMs + gripper.releaseMs + 28; // settle + sensor verify
 
-  // Rail shift penalty only for UR3 when spanning 3 presses
+  // Rail shift penalty only for Cobot UR3 when spanning 3 presses
   const railShiftMs = robot.needsLinearRailFor3Presses ? robot.railShiftPenaltyMs : 0;
 
   // Press cycle interval
@@ -409,8 +409,8 @@ export function computeCycleBreakdown(config: SimConfig): CycleBreakdown {
   if (config.robotId === 'ur3') {
     alerts.push({
       level: 'warning',
-      title: 'UR3 Butuh 7th-Axis Linear Rail untuk 3 Mesin Press',
-      detail: `Reach UR3 hanya 500 mm, sedangkan bentang 3 press mencapai ~840 mm. Simulasi menambahkan linear slider rail (+${railShiftMs} ms/siklus).`,
+      title: 'Cobot UR3 Butuh 7th-Axis Linear Rail untuk 3 Mesin Press',
+      detail: `Reach Cobot UR3 hanya 500 mm, sedangkan bentang 3 press mencapai ~840 mm. Simulasi menambahkan linear slider rail (+${railShiftMs} ms/siklus).`,
     });
   }
 
@@ -426,7 +426,7 @@ export function computeCycleBreakdown(config: SimConfig): CycleBreakdown {
   if (config.robotId === 'delta' && config.safetyMode === 'collaborative') {
     alerts.push({
       level: 'info',
-      title: 'Delta Robot Otomatis Berjalan di Mode Fenced High-Speed',
+      title: 'Delta Yaskawa MPP3S Otomatis Berjalan di Mode Fenced High-Speed',
       detail:
         'Robot Delta berakselerasi hingga 9.5G dan tidak mendukung operasi kolaboratif tanpa pagar pengaman / light curtain.',
     });
@@ -463,7 +463,7 @@ export function computeCycleBreakdown(config: SimConfig): CycleBreakdown {
       level: 'success',
       title: 'Kombinasi Optimal Multi-Press + Dual Pick',
       detail:
-        'Payload 10 kg & reach 1.200 mm Yaskawa CR10 menopang Dual-Vacuum Manifold untuk mengambil 2 terminal per siklus tanpa rail tambahan.',
+        'Payload 10 kg & reach 1.200 mm Cobot Yaskawa HC10 menopang Dual-Vacuum Manifold untuk mengambil 2 terminal per siklus tanpa rail tambahan.',
     });
   }
 
@@ -506,7 +506,7 @@ export function getBestRecommendation(
     return {
       robotId: 'delta',
       gripperId,
-      reason: `Pada kecepatan press tinggi (${pressSpm} SPM) mode parallel take-out berpagar, Delta Robot dengan ${GRIPPERS[gripperId].shortName} memberi throughput tertinggi tanpa slip oli.`,
+      reason: `Pada kecepatan press tinggi (${pressSpm} SPM) mode parallel take-out berpagar, Delta Yaskawa MPP3S dengan ${GRIPPERS[gripperId].shortName} memberi throughput tertinggi tanpa slip oli.`,
     };
   }
   if (lineMode === 'sequential') {
@@ -519,7 +519,7 @@ export function getBestRecommendation(
     return {
       robotId: 'cr10',
       gripperId,
-      reason: `Untuk transfer sekuensial antar 3 mesin press, Yaskawa CR10 menjangkau seluruh lini (1.200 mm) tanpa linear rail dan ${GRIPPERS[gripperId].shortName} menjaga posisi micro-terminal tetap presisi.`,
+      reason: `Untuk transfer sekuensial antar 3 mesin press, Cobot Yaskawa HC10 menjangkau seluruh lini (1.200 mm) tanpa linear rail dan ${GRIPPERS[gripperId].shortName} menjaga posisi micro-terminal tetap presisi.`,
     };
   }
   const gripperId: GripperId =
@@ -527,6 +527,6 @@ export function getBestRecommendation(
   return {
     robotId: 'cr10',
     gripperId,
-    reason: `Yaskawa CR10 + ${GRIPPERS[gripperId].shortName} menyeimbangkan jangkauan 3 mesin press, fleksibilitas kolaboratif, dan kapasitas payload 10 kg.`,
+    reason: `Cobot Yaskawa HC10 + ${GRIPPERS[gripperId].shortName} menyeimbangkan jangkauan 3 mesin press, fleksibilitas kolaboratif, dan kapasitas payload 10 kg.`,
   };
 }
