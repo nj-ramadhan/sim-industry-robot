@@ -305,7 +305,7 @@ export const PRESS_STATIONS_META = [
   { id: 2, name: 'PRESS 03', operation: 'Cutoff & Coining', tonnage: 15, xWorld: 420, yWorld: -110 },
 ];
 
-export const OUTPUT_TRAY_POS = { xWorld: 420, yWorld: 175 };
+export const OUTPUT_TRAY_POS = { xWorld: 420, yWorld: 265 };
 
 export function computeCycleBreakdown(config: SimConfig): CycleBreakdown {
   const robot = ROBOTS[config.robotId];

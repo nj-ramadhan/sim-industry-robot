@@ -827,8 +827,8 @@ export function createDeltaRobotMesh(mats: PaletteMaterials): RobotRigHandle {
   const pillarCoords = [
     [-5.8, -2.5],
     [5.8, -2.5],
-    [-5.8, 2.5],
-    [5.8, 2.5],
+    [-5.8, 3.35],
+    [5.8, 3.35],
   ];
   for (const [px, pz] of pillarCoords) {
     const p = new THREE.Mesh(pillarGeo, mats.machinedAlum);
@@ -839,15 +839,15 @@ export function createDeltaRobotMesh(mats: PaletteMaterials): RobotRigHandle {
 
   // Top Side Beams + Cross Bridge
   const beamLongGeo = new THREE.BoxGeometry(11.84, 0.26, 0.26);
-  for (const bz of [-2.5, 2.5]) {
+  for (const bz of [-2.5, 3.35]) {
     const b = new THREE.Mesh(beamLongGeo, mats.darkSteel);
     b.position.set(0, gantryY + 0.12, bz);
     group.add(b);
   }
-  const bridgeGeo = new THREE.BoxGeometry(0.32, 0.30, 5.24);
+  const bridgeGeo = new THREE.BoxGeometry(0.32, 0.30, 6.08);
   for (const bx of [-0.7, 0.7]) {
     const br = new THREE.Mesh(bridgeGeo, mats.darkSteel);
-    br.position.set(bx, gantryY + 0.14, 0);
+    br.position.set(bx, gantryY + 0.14, 0.42);
     group.add(br);
   }
 

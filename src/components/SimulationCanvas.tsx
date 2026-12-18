@@ -53,21 +53,21 @@ interface SceneObjects {
 function createSafetyFence(mats: PaletteMaterials): THREE.Group {
   const g = new THREE.Group();
   const corners: [number, number][] = [
-    [-6.1, -2.5],
-    [6.1, -2.5],
-    [6.1, 2.75],
-    [-6.1, 2.75],
+    [-6.1, -2.6],
+    [6.1, -2.6],
+    [6.1, 3.45],
+    [-6.1, 3.45],
   ];
 
   // Yellow safety posts at corners and midpoints
   const postGeo = new THREE.BoxGeometry(0.11, 1.9, 0.11);
   const postPts: [number, number][] = [
     ...corners,
-    [0, -2.5],
-    [-3.05, 2.75],
-    [3.05, 2.75],
-    [-6.1, 0.1],
-    [6.1, 0.1],
+    [0, -2.6],
+    [-3.05, 3.45],
+    [3.05, 3.45],
+    [-6.1, 0.42],
+    [6.1, 0.42],
   ];
   for (const [px, pz] of postPts) {
     const post = new THREE.Mesh(postGeo, mats.safetyYellow);
@@ -77,10 +77,10 @@ function createSafetyFence(mats: PaletteMaterials): THREE.Group {
 
   // Translucent Lexan safety panels
   const sides: { len: number; pos: [number, number, number]; rotY: number }[] = [
-    { len: 12.2, pos: [0, 0.95, -2.5], rotY: 0 },
-    { len: 12.2, pos: [0, 0.95, 2.75], rotY: 0 },
-    { len: 5.25, pos: [-6.1, 0.95, 0.125], rotY: Math.PI / 2 },
-    { len: 5.25, pos: [6.1, 0.95, 0.125], rotY: Math.PI / 2 },
+    { len: 12.2, pos: [0, 0.95, -2.6], rotY: 0 },
+    { len: 12.2, pos: [0, 0.95, 3.45], rotY: 0 },
+    { len: 6.05, pos: [-6.1, 0.95, 0.425], rotY: Math.PI / 2 },
+    { len: 6.05, pos: [6.1, 0.95, 0.425], rotY: Math.PI / 2 },
   ];
   for (const s of sides) {
     const panel = new THREE.Mesh(
